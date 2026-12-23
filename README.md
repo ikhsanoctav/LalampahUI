@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="320" />
+  <img src="app/src/main/res/drawable/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="520" />
 </p>
 
 # LALAMPAH ONBOARD TRANSIT DISPLAY (HEAD UNIT EDITION)
