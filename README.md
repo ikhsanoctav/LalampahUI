@@ -5,7 +5,7 @@
 # LALAMPAH ONBOARD TRANSIT DISPLAY (HEAD UNIT EDITION)
 ## Sistem Layanan Informasi Penumpang & Display Kabin Angkutan Umum Kota Bandung
 
-Aplikasi antarmuka khusus **Head Unit Android / MID (Multi-Information Display)** yang terpasang di armada transportasi umum (Trans Metro Bandung, Bus Rapid Transit, Angkot, & Feeder). Dirancang untuk berjalan dalam orientasi **Landscape (Horizontal)** dengan mode **Kiosk / Dedicated Launcher** permanen yang terhubung ke speaker kabin dan ekosistem backend **Lalampah**.
+**LALAMPAH** (*Layanan Lacak Mobilitas Pangangkutan Harian*) adalah ekosistem transportasi umum terpadu Kota Bandung (**Trans Metro Bandung / TMB**, **Trans Metro Pasundan / TMP**, dan **DAMRI**). **LalampahUI** merupakan aplikasi antarmuka khusus **Head Unit Android / MID (Multi-Information Display)** yang terpasang di kabin armada bus dengan orientasi **Landscape (Horizontal)** dan mode **Kiosk / Dedicated Launcher** permanen yang terhubung ke speaker kabin serta backend **Lalampah-Web**.
 
 > [!NOTE]
 > **Status Prototipe:** Sistem ini masih bersifat prototipe karena masih memerlukan pengembangan lanjutan serta penyesuaian teknis dan operasional agar selaras dengan kondisi terkini di lapangan (seperti integrasi perangkat keras armada/head unit, validasi data koridor dan titik halte secara langsung, serta integrasi sistem pembayaran dan kebijakan operasional mitra terkait). Jika Anda tertarik untuk pengembangan lebih lanjut, kolaborasi, atau implementasi, silakan hubungi melalui Instagram [@ikhsanoctav](https://instagram.com/ikhsanoctav).
@@ -105,3 +105,11 @@ Lokasi file APK hasil kompilasi:
 Secara default, repository mengarah ke endpoint lokal:
 - Emulator: `http://10.0.2.2:8000/api/v1/`
 - Head Unit / Wi-Fi Real: Ubah IP host melalui `DisplaySyncRepository.baseUrl` atau melalui dialog simulasi di layar.
+
+---
+
+## 🔗 Ekosistem Lalampah
+
+1. **[Lalampah-Web](https://github.com/ikhsanoctav/Lalampah-Web)** — Portal web publik, dashboard operasional multi-role (Superadmin Dishub, Operator Armada, Petugas Halte, Pengemudi, Penumpang), dan REST API backend (Laravel + React).
+2. **[LalampahApps](https://github.com/ikhsanoctav/LalampahApps)** — Aplikasi mobile Android untuk penumpang komuter.
+3. **[LalampahUI](https://github.com/ikhsanoctav/LalampahUI)** *(Repositori ini)* — Aplikasi Head Unit / Display Kabin Bus untuk QRIS dinamis, indikator halte berikutnya, dan pengumuman suara otomatis.
