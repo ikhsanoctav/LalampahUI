@@ -7,6 +7,9 @@
 
 Aplikasi antarmuka khusus **Head Unit Android / MID (Multi-Information Display)** yang terpasang di armada transportasi umum (Trans Metro Bandung, Bus Rapid Transit, Angkot, & Feeder). Dirancang untuk berjalan dalam orientasi **Landscape (Horizontal)** dengan mode **Kiosk / Dedicated Launcher** permanen yang terhubung ke speaker kabin dan ekosistem backend **Lalampah**.
 
+> [!NOTE]
+> **Status Prototipe:** Sistem ini masih merupakan prototipe. Jika Anda tertarik untuk pengembangan lebih lanjut, kolaborasi, atau implementasi, silakan hubungi melalui Instagram [@ikhsanoctav](https://instagram.com/ikhsanoctav).
+
 ---
 
 ## 🚀 Fitur Utama
