@@ -2,114 +2,75 @@
   <img src="app/src/main/res/drawable/logo_lalampah_horizontal.png" alt="Logo Lalampah" width="520" />
 </p>
 
-# LALAMPAH ONBOARD TRANSIT DISPLAY (HEAD UNIT EDITION)
-## Sistem Layanan Informasi Penumpang & Display Kabin Angkutan Umum Kota Bandung
+<h1 align="center">LALAMPAH UI — Head Unit & Onboard Display Kabin Bus</h1>
 
-**LALAMPAH** (*Layanan Lacak Mobilitas Pangangkutan Harian*) adalah ekosistem transportasi umum terpadu Kota Bandung (**Trans Metro Bandung / TMB**, **Trans Metro Pasundan / TMP**, dan **DAMRI**). **LalampahUI** merupakan aplikasi antarmuka khusus **Head Unit Android / MID (Multi-Information Display)** yang terpasang di kabin armada bus dengan orientasi **Landscape (Horizontal)** dan mode **Kiosk / Dedicated Launcher** permanen yang terhubung ke speaker kabin serta backend **Lalampah-Web**.
+<p align="center">
+  <strong>Layanan Lacak Mobilitas Pangangkutan Harian</strong><br/>
+  Aplikasi antarmuka khusus <strong>Head Unit Android / MID (Multi-Information Display)</strong> di kabin armada bus Kota Bandung (<strong>Trans Metro Bandung / TMB</strong>, <strong>Trans Metro Pasundan / TMP</strong>, dan <strong>Perum DAMRI</strong>).
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-Landscape%20Kiosk-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Audio-TTS%20%2B%20Sunda%20Chime-F59E0B?style=flat-square" alt="TTS + Chime" />
+  <img src="https://img.shields.io/badge/Mode-Dedicated%20Launcher-1EA75A?style=flat-square" alt="Kiosk Mode" />
+</p>
 
 > [!NOTE]
 > **Status Prototipe:** Sistem ini masih bersifat prototipe karena masih memerlukan pengembangan lanjutan serta penyesuaian teknis dan operasional agar selaras dengan kondisi terkini di lapangan (seperti integrasi perangkat keras armada/head unit, validasi data koridor dan titik halte secara langsung, serta integrasi sistem pembayaran dan kebijakan operasional mitra terkait). Jika Anda tertarik untuk pengembangan lebih lanjut, kolaborasi, atau implementasi, silakan hubungi melalui Instagram [@ikhsanoctav](https://instagram.com/ikhsanoctav).
 
 ---
 
-## 🚀 Fitur Utama
+## 🔗 Ekosistem Lalampah
 
-### 1. 💳 Dynamic Onboard QRIS
-- Menampilkan QR Code dinamis resmi armada bus secara otomatis:
+| Komponen | Peran dalam Ekosistem | Repositori |
+| :--- | :--- | :--- |
+| **Lalampah-Web** | Portal publik, dashboard multi-role (5 peran), peta GIS telemetri, & REST API backend | [ikhsanoctav/Lalampah-Web](https://github.com/ikhsanoctav/Lalampah-Web) |
+| **LalampahApps** | Aplikasi Android penumpang untuk tracking bus, scan QRIS onboard, & tiket digital | [ikhsanoctav/LalampahApps](https://github.com/ikhsanoctav/LalampahApps) |
+| **LalampahUI** *(Repo ini)* | Aplikasi Head Unit / Display Kabin Bus untuk QRIS dinamis, info halte, & pengumuman suara | [ikhsanoctav/LalampahUI](https://github.com/ikhsanoctav/LalampahUI) |
+
+---
+
+## ✨ Fitur Utama
+
+### 1. Dynamic Onboard QRIS (`QrisSection`, `QrCodeGenerator`)
+- Menampilkan QR Code dinamis resmi armada bus secara otomatis dengan format:
   ```text
   LALAMPAH-BUS:{bus_id}:{plate_number}:{route_code}:{origin}:{destination}:{fare}
   ```
-- Didesain dengan latar putih beresolusi tinggi (*optical high-contrast*) serta bingkai berdenyut halus (*subtle pulse*) agar sangat mudah dipindai kamera HP penumpang dari jarak kursi maupun pintu masuk.
-- Dilengkapi info tarif flat Rp 5.000 dan penegasan kebijakan **Transit 2 Jam Bebas Biaya (Rp 0)**.
+- Dirancang dengan kontras tinggi agar mudah dipindai kamera aplikasi **LalampahApps** dari kursi maupun pintu masuk, lengkap dengan info tarif flat **Rp 5.000** dan kebijakan **Transit 2 Jam Bebas Biaya (Rp 0)**.
 
-### 2. 📍 Indikator Halte Depan (Next Stop Indicator)
-- Menampilkan nama halte pemberhentian selanjutnya dengan tipografi besar dan jelas:
-  - Jarak meter (*Haversine distance*) menuju halte.
-  - Estimasi waktu kedatangan (ETA) dalam menit.
-  - Urutan halte berikutnya (*upcoming stops progression line*).
+### 2. Indikator Halte Berikutnya (`NextStopIndicator`, `GeoUtils`)
+- Menampilkan nama halte tujuan selanjutnya, jarak meter (*Haversine distance*), estimasi waktu tiba (ETA), dan progres rute.
 
-### 3. 🔊 Voice Announcement (Speaker Kabin Transum)
-- Terintegrasi langsung dengan audio amplifier kabin kendaraan.
-- Menggunakan **Android Text-To-Speech (TTS) Bahasa Indonesia** dan jingle bel ganda (*Ding-Dong chime*):
-  - **Mendekati Halte (< 300 meter):** *"Pemberhentian selanjutnya: Halte Alun-Alun Bandung. Bagi penumpang yang akan turun, persiapkan diri dan barang bawaan Anda."*
-  - **Tiba di Halte (0 meter):** *"Saat ini kita tiba di Halte Alun-Alun Bandung..."*
-  - **Saat Pembayaran Berhasil:** *"Pembayaran tiket berhasil. Selamat menikmati perjalanan bersama Lalampah."*
+### 3. Pengumuman Suara Otomatis (`TransitAnnouncementManager`)
+- Terintegrasi dengan speaker kabin menggunakan **Android Text-To-Speech (TTS) Bahasa Indonesia** dan jingle khas Sunda (*Angklung, Degung, Es Lilin, Halo-Halo Bandung, Manuk Dadali*):
+  - **Mendekati Halte (< 300 m)** dan **Tiba di Halte** secara otomatis.
+  - **Konfirmasi Pembayaran Berhasil** saat penumpang selesai scan QRIS (`PaymentSuccessModal`).
 
-### 4. 👥 Indikator Jumlah & Kapasitas Penumpang
-- Menampilkan rasio penumpang terkini terhadap kapasitas bus (`current_passengers / capacity`).
-- Bar indikator visual dinamis dengan kode warna standar Dishub:
-  - 🟢 **Hijau (< 60%):** Kabin Longgar.
-  - 🟡 **Kuning (60% - 85%):** Kapasitas Sedang.
-  - 🔴 **Merah (> 85%):** Kabin Padat / Kursi Penuh.
-- Status sisa kursi kosong di kabin.
-
-### 5. 👤 Identitas Pengemudi & Status Armada
-- Nama supir bertugas (*shift driver*), nomor lambung/pelat nomor polisi (`D 7812 AB`).
-- Nama koridor rute (`TMB-01 Cibiru - Elang`).
-- Jam digital real-time (WIB) & indikator telematika GPS.
-
-### 6. 🔔 Popup Notifikasi Pembayaran Berhasil
-- Muncul secara real-time saat penumpang melakukan transaksi via aplikasi Lalampah Mobile.
-- Animasi centang hijau, menampilkan nama penumpang, nomor tiket, nominal tarif, serta penambahan otomatis muatan kabin (+1).
-- Otomatis tertutup dalam tempo 4 detik agar tidak mengganggu navigasi halte.
-
-### 7. 🛠️ Toolbar Kontrol Simulasi & Demo (Bawah Layar)
-Tombol tersembunyi di pojok kanan bawah untuk pengujian cepat di meja kerja / tanpa perlu bus berjalan:
-- **Tes Bayar QRIS (+1):** Mensimulasikan pembayaran penumpang, popup, suara speaker, dan penambahan muatan.
-- **Tes Speaker (<300m):** Menguji suara jingle bel dan pengumuman halte depan ke speaker.
-- **Tiba di Halte:** Menguji audio saat bus sampai di shelter.
-- **Halte Selanjutnya:** Melompat ke halte berikutnya di koridor.
-- **Atur Penumpang (+ / -):** Menambah/mengurangi muatan penumpang secara manual.
+### 4. Mode Kiosk & Auto-Boot (`BootReceiver`)
+- Terdaftar untuk *auto-boot* (`RECEIVE_BOOT_COMPLETED`), mendukung mode **Home Launcher Kiosk** (`HOME` intent), layar *immersive* tanpa bilah navigasi, dan *keep screen on* selama bus beroperasi.
 
 ---
 
-## 📱 Kiosk Mode & Head Unit Integration
+## 🚀 Cara Install & Jalankan
 
-Aplikasi ini telah dikonfigurasi sebagai **Head Unit Dedicated Launcher**:
-1. **Auto-Start saat Kontak ACC On:**
-   - Terdaftar di `AndroidManifest.xml` dengan penerima `RECEIVE_BOOT_COMPLETED` dan `QUICKBOOT_POWERON`. Begitu kelistrikan bus aktif, sistem langsung memuat aplikasi.
-2. **Kiosk Launcher Category:**
-   - Memiliki filter `<category android:name="android.intent.category.HOME" />`, sehingga dapat dipilih sebagai Home Launcher permanen di Head Unit.
-3. **Immersive Sticky Mode:**
-   - Bilah navigasi Android (*Back, Home, Recent*) dan status bar disembunyikan secara permanen (`View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY` / `WindowInsetsController`).
-4. **Keep Screen On:**
-   - Layar tidak akan pernah terkunci (*never sleep*) selama kendaraan beroperasi.
+### 1. Kompilasi APK
+```powershell
+.\gradlew.bat assembleDebug
+```
+File APK akan berada di `app/build/outputs/apk/debug/app-debug.apk`.
 
----
-
-## 🛠️ Cara Install & Jalankan
-
-### 1. Install ke Perangkat Head Unit / Android Emulator
-Pastikan perangkat terhubung via USB / Wi-Fi ADB:
+### 2. Install ke Head Unit / Emulator via ADB
 ```bash
-adb install -r D:/PROJECT/LalampahUI/app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### 2. Jadikan Default Launcher (Kiosk Mode)
-Jalankan perintah ini melalui ADB untuk mengunci Head Unit ke aplikasi Lalampah Display:
+### 3. (Opsional) Jadikan Default Kiosk Launcher
 ```bash
 adb shell cmd package set-home-activity com.lalampah.display/.MainActivity
 ```
 
-### 3. Kompilasi Ulang Source Code
-```bash
-cd D:/PROJECT/LalampahUI
-.\gradlew.bat assembleDebug
-```
-Lokasi file APK hasil kompilasi:
-`D:\PROJECT\LalampahUI\app\build\outputs\apk\debug\app-debug.apk`
-
----
-
-## 🌐 Koneksi ke Backend `lalampah-web`
-Secara default, repository mengarah ke endpoint lokal:
-- Emulator: `http://10.0.2.2:8000/api/v1/`
-- Head Unit / Wi-Fi Real: Ubah IP host melalui `DisplaySyncRepository.baseUrl` atau melalui dialog simulasi di layar.
-
----
-
-## 🔗 Ekosistem Lalampah
-
-1. **[Lalampah-Web](https://github.com/ikhsanoctav/Lalampah-Web)** — Portal web publik, dashboard operasional multi-role (Superadmin Dishub, Operator Armada, Petugas Halte, Pengemudi, Penumpang), dan REST API backend (Laravel + React).
-2. **[LalampahApps](https://github.com/ikhsanoctav/LalampahApps)** — Aplikasi mobile Android untuk penumpang komuter.
-3. **[LalampahUI](https://github.com/ikhsanoctav/LalampahUI)** *(Repositori ini)* — Aplikasi Head Unit / Display Kabin Bus untuk QRIS dinamis, indikator halte berikutnya, dan pengumuman suara otomatis.
+### 4. Koneksi ke Backend `Lalampah-Web`
+- **Emulator:** `http://10.0.2.2:8000/api/v1/`
+- **Head Unit / Perangkat Fisik:** Sesuaikan IP host pada `DisplaySyncRepository.baseUrl` atau melalui dialog simulasi di layar.
