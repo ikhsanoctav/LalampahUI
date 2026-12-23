@@ -31,25 +31,72 @@
 
 ---
 
+## 🔄 Peran Head Unit dalam Ekosistem
+
+**LalampahUI** berjalan secara permanen di layar dashboard/kabin bus (orientasi *Landscape*) sebagai pusat informasi penumpang dan terminal pembayaran onboard:
+1. Mengambil data rute, daftar halte, status pengemudi, dan riwayat transaksi bus dari **Lalampah-Web**.
+2. Menghitung jarak posisi bus terhadap halte berikutnya (*Haversine distance*) dan memutar pengumuman suara otomatis di speaker kabin saat bus mendekati atau tiba di halte.
+3. Menampilkan QR Code dinamis unik milik bus agar penumpang dapat langsung melakukan pembayaran lewat aplikasi **LalampahApps**, lalu memunculkan notifikasi konfirmasi pembayaran di layar kabin secara real-time.
+
+---
+
 ## ✨ Fitur Utama
 
 ### 1. Dynamic Onboard QRIS (`QrisSection`, `QrCodeGenerator`)
-- Menampilkan QR Code dinamis resmi armada bus secara otomatis dengan format:
+- Menghasilkan QR Code dinamis resmi armada bus secara otomatis dengan payload:
   ```text
   LALAMPAH-BUS:{bus_id}:{plate_number}:{route_code}:{origin}:{destination}:{fare}
   ```
-- Dirancang dengan kontras tinggi agar mudah dipindai kamera aplikasi **LalampahApps** dari kursi maupun pintu masuk, lengkap dengan info tarif flat **Rp 5.000** dan kebijakan **Transit 2 Jam Bebas Biaya (Rp 0)**.
+- Didesain dengan kontras tinggi (*optical high-contrast*) agar mudah dipindai kamera aplikasi **LalampahApps** dari kursi maupun pintu masuk.
+- Menampilkan informasi tarif flat **Rp 5.000** serta penegasan kebijakan **Transit 2 Jam Bebas Biaya (Rp 0)**.
 
 ### 2. Indikator Halte Berikutnya (`NextStopIndicator`, `GeoUtils`)
-- Menampilkan nama halte tujuan selanjutnya, jarak meter (*Haversine distance*), estimasi waktu tiba (ETA), dan progres rute.
+- Menampilkan nama halte tujuan selanjutnya secara besar dan mudah dibaca oleh seluruh penumpang kabin.
+- Menghitung jarak ke halte berikutnya dalam meter menggunakan rumus **Haversine** (`GeoUtils`), estimasi waktu tiba (**ETA** dalam menit), dan garis progres halte berikutnya.
 
-### 3. Pengumuman Suara Otomatis (`TransitAnnouncementManager`)
-- Terintegrasi dengan speaker kabin menggunakan **Android Text-To-Speech (TTS) Bahasa Indonesia** dan jingle khas Sunda (*Angklung, Degung, Es Lilin, Halo-Halo Bandung, Manuk Dadali*):
-  - **Mendekati Halte (< 300 m)** dan **Tiba di Halte** secara otomatis.
-  - **Konfirmasi Pembayaran Berhasil** saat penumpang selesai scan QRIS (`PaymentSuccessModal`).
+### 3. Pengumuman Suara Kabin Otomatis (`TransitAnnouncementManager`)
+- Terintegrasi dengan speaker kabin kendaraan menggunakan **Android Text-To-Speech (TTS) Bahasa Indonesia** serta jingle bel khas budaya Sunda (`chime_angklung`, `chime_degung`, `chime_es_lilin`, `chime_halo_halo_bandung`, `chime_manuk_dadali`, `sunda_payment_chime`, `sunda_shift_chime`, `sunda_transit_chime`):
+  - **Mendekati Halte (< 300 m):** *"Pemberhentian selanjutnya: Halte ..."*
+  - **Tiba di Halte:** Pengumuman kedatangan halte secara otomatis.
+  - **Pembayaran Berhasil:** Jingle konfirmasi + ucapan terima kasih saat penumpang selesai scan QRIS (`PaymentSuccessModal`).
 
-### 4. Mode Kiosk & Auto-Boot (`BootReceiver`)
-- Terdaftar untuk *auto-boot* (`RECEIVE_BOOT_COMPLETED`), mendukung mode **Home Launcher Kiosk** (`HOME` intent), layar *immersive* tanpa bilah navigasi, dan *keep screen on* selama bus beroperasi.
+### 4. Monitoring Okupansi, Shift Pengemudi & Transaksi Kabin
+- **Driver Header & Shift Modal (`DriverHeaderBar`, `DriverShiftModal`):** Informasi pengemudi bertugas, nomor polisi bus, koridor aktif, dan pergantian shift dinas.
+- **Okupansi Penumpang (`PassengerOccupancyBar`):** Indikator jumlah kursi terisi secara langsung.
+- **Daftar Transaksi Onboard (`OnboardTransactionList`):** Log pembayaran QRIS/aplikasi terbaru di dalam bus.
+- **Kontrol Simulasi (`SimulationControlsBar`):** Panel simulasi pergerakan halte/bus dan pengujian pembayaran untuk keperluan demo & pengujian di lapangan.
+
+### 5. Mode Kiosk & Auto-Boot (`BootReceiver`)
+- Terdaftar di `AndroidManifest.xml` dengan `RECEIVE_BOOT_COMPLETED` dan `QUICKBOOT_POWERON` agar otomatis terbuka saat kelistrikan bus dinyalakan.
+- Mendukung kategori **Home Launcher Kiosk** (`android.intent.category.HOME`), mode layar penuh *immersive* (menyembunyikan navigation bar & status bar), serta *keep screen on* selama operasional.
+
+---
+
+## 📂 Struktur Direktori
+
+```text
+LalampahUI/
+├── app/
+│   ├── src/main/
+│   │   ├── AndroidManifest.xml                  # BootReceiver & Kiosk HOME launcher config
+│   │   ├── java/com/lalampah/display/
+│   │   │   ├── LalampahDisplayApp.kt            # Application class
+│   │   │   ├── MainActivity.kt                  # Landscape immersive kiosk activity
+│   │   │   ├── data/
+│   │   │   │   ├── api/                         # DisplayApiService & DisplaySyncRepository
+│   │   │   │   ├── audio/                       # TransitAnnouncementManager (TTS + Chimes)
+│   │   │   │   └── model/                       # DisplayModels & DummyTransitData
+│   │   │   ├── receiver/
+│   │   │   │   └── BootReceiver.kt              # Auto-start saat perangkat menyala
+│   │   │   ├── ui/
+│   │   │   │   ├── DisplayMainScreen.kt         # Layar utama dashboard kabin
+│   │   │   │   ├── components/                  # QrisSection, NextStopIndicator, Modals, dll.
+│   │   │   │   └── theme/                       # Color.kt, Theme.kt, Type.kt
+│   │   │   └── utils/                           # GeoUtils (Haversine) & QrCodeGenerator
+│   │   └── res/raw/                             # File audio chime khas Sunda (.wav)
+│   └── build.gradle.kts
+└── gradlew / gradlew.bat
+```
 
 ---
 
@@ -59,9 +106,9 @@
 ```powershell
 .\gradlew.bat assembleDebug
 ```
-File APK akan berada di `app/build/outputs/apk/debug/app-debug.apk`.
+File APK hasil build akan berada di `app/build/outputs/apk/debug/app-debug.apk`.
 
-### 2. Install ke Head Unit / Emulator via ADB
+### 2. Install ke Head Unit / Android Emulator via ADB
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -71,6 +118,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell cmd package set-home-activity com.lalampah.display/.MainActivity
 ```
 
-### 4. Koneksi ke Backend `Lalampah-Web`
-- **Emulator:** `http://10.0.2.2:8000/api/v1/`
-- **Head Unit / Perangkat Fisik:** Sesuaikan IP host pada `DisplaySyncRepository.baseUrl` atau melalui dialog simulasi di layar.
+### 4. Konfigurasi Koneksi ke Backend `Lalampah-Web`
+- **Emulator Android:** Secara default mengarah ke `http://10.0.2.2:8000/api/v1/`.
+- **Head Unit / Perangkat Fisik:** Sesuaikan alamat IP server melalui `DisplaySyncRepository.baseUrl` atau dialog pengaturan/simulasi di layar.
